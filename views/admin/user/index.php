@@ -11,8 +11,11 @@ $messages = [
 $mess = $messages[$_GET["mess"] ?? ""] ?? null;
 ?>
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2>Quản lý người dùng</h2>
-    <a href="index.php?page=user&action=create" class="btn btn-primary">Thêm người dùng</a>
+    <div>
+        <h2>Quản lý người dùng</h2>
+        <div class="text-muted"><?= count($users) ?> người dùng trong hệ thống</div>
+    </div>
+    <a href="index.php?page=user&action=create" class="btn btn-primary">+ Thêm người dùng</a>
 </div>
 
 <?php if ($mess): ?>
@@ -43,7 +46,7 @@ $mess = $messages[$_GET["mess"] ?? ""] ?? null;
             <td><?= htmlspecialchars($user->username) ?></td>
             <td><?= htmlspecialchars($user->email) ?></td>
             <td><?= htmlspecialchars($user->role) ?></td>
-            <td><?= $user->status == 1 ? "Hoạt động" : "Bị khóa" ?></td>
+            <td><span class="badge bg-<?= $user->status == 1 ? "success" : "secondary" ?>"><?= $user->status == 1 ? "Hoạt động" : "Bị khóa" ?></span></td>
             <td>
                 <a href="index.php?page=user&action=edit&id=<?= $user->id ?>"
                    class="btn btn-warning btn-sm">Sửa</a>

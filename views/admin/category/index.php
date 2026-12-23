@@ -11,8 +11,11 @@ $messages = [
 $mess = $messages[$_GET["mess"] ?? ""] ?? null;
 ?>
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2>Quản lý danh mục</h2>
-    <a href="index.php?page=category&action=create" class="btn btn-primary">Thêm danh mục</a>
+    <div>
+        <h2>Quản lý danh mục</h2>
+        <div class="text-muted"><?= count($categories) ?> danh mục trong hệ thống</div>
+    </div>
+    <a href="index.php?page=category&action=create" class="btn btn-primary">+ Thêm danh mục</a>
 </div>
 
 <?php if ($mess): ?>
@@ -29,6 +32,7 @@ $mess = $messages[$_GET["mess"] ?? ""] ?? null;
             <th>ID</th>
             <th>Tên danh mục</th>
             <th>Slug</th>
+            <th>Mô tả</th>
             <th>Trạng thái</th>
             <th>Thao tác</th>
         </tr>
@@ -39,7 +43,8 @@ $mess = $messages[$_GET["mess"] ?? ""] ?? null;
             <td><?= $category->id ?></td>
             <td><?= htmlspecialchars($category->name) ?></td>
             <td><?= htmlspecialchars($category->slug ?? "") ?></td>
-            <td><?= $category->status == 1 ? "Hoạt động" : "Ngừng hoạt động" ?></td>
+            <td><?= htmlspecialchars($category->description ?? "") ?></td>
+            <td><span class="badge bg-<?= $category->status == 1 ? "success" : "secondary" ?>"><?= $category->status == 1 ? "Hoạt động" : "Ngừng hoạt động" ?></span></td>
             <td>
                 <a href="index.php?page=category&action=edit&id=<?= $category->id ?>"
                    class="btn btn-warning btn-sm">Sửa</a>

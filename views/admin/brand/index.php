@@ -11,8 +11,11 @@ $messages = [
 $mess = $messages[$_GET["mess"] ?? ""] ?? null;
 ?>
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2>Quản lý thương hiệu</h2>
-    <a href="index.php?page=brand&action=create" class="btn btn-primary">Thêm thương hiệu</a>
+    <div>
+        <h2>Quản lý thương hiệu</h2>
+        <div class="text-muted"><?= count($brands) ?> thương hiệu trong hệ thống</div>
+    </div>
+    <a href="index.php?page=brand&action=create" class="btn btn-primary">+ Thêm thương hiệu</a>
 </div>
 
 <?php if ($mess): ?>
@@ -29,6 +32,7 @@ $mess = $messages[$_GET["mess"] ?? ""] ?? null;
             <th>ID</th>
             <th>Tên thương hiệu</th>
             <th>Slug</th>
+            <th>Mô tả</th>
             <th>Trạng thái</th>
             <th>Thao tác</th>
         </tr>
@@ -39,7 +43,8 @@ $mess = $messages[$_GET["mess"] ?? ""] ?? null;
             <td><?= $brand->id ?></td>
             <td><?= htmlspecialchars($brand->name) ?></td>
             <td><?= htmlspecialchars($brand->slug ?? "") ?></td>
-            <td><?= $brand->status == 1 ? "Hoạt động" : "Ngừng hoạt động" ?></td>
+            <td><?= htmlspecialchars($brand->description ?? "") ?></td>
+            <td><span class="badge bg-<?= $brand->status == 1 ? "success" : "secondary" ?>"><?= $brand->status == 1 ? "Hoạt động" : "Ngừng hoạt động" ?></span></td>
             <td>
                 <a href="index.php?page=brand&action=edit&id=<?= $brand->id ?>"
                    class="btn btn-warning btn-sm">Sửa</a>

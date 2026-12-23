@@ -2,7 +2,10 @@
 /** @var Brand $brand */
 /** @var string $error */
 ?>
-<h2>Thêm thương hiệu</h2>
+<div class="d-flex justify-content-between align-items-center">
+    <h2>Thêm thương hiệu</h2>
+    <a href="index.php?page=brand" class="btn btn-outline-secondary btn-sm">← Quay lại</a>
+</div>
 <?php if (!empty($error)): ?>
     <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
 <?php endif; ?>
@@ -30,5 +33,5 @@
         </select>
     </div>
     <button type="submit" class="btn btn-primary">Lưu dữ liệu</button>
-    <a href="index.php?page=brand" class="btn btn-secondary">Quay lại</a>
+    <a href="index.php?page=brand" class="btn btn-outline-secondary">Hủy</a>
 </form>
